@@ -34,28 +34,61 @@
 
 // 2. Write an inline function to return the maximum of two numbers.
 
+// #include <iostream>
+// using namespace std;
+
+// inline int maximum(int a, int b)
+// {
+//     return (a > b) ? a : b;
+// }
+
+// int main()
+// {
+//     int x, y;
+
+//     cout << "Enter two numbers: ";
+//     cin >> x >> y;
+
+//     cout << "Maximum = " << maximum(x, y) << endl;
+
+//     return 0;
+// }
+
+// 3. Create a vector of integers and use auto keywords to iterate through it.
+
+// #include <iostream>
+// #include <vector>
+// using namespace std;
+
+// int main()
+// {
+//     vector<int> v = {10, 20, 30, 40, 50};
+
+//     cout << "Vector elements: ";
+
+//     for (auto loop : v)
+//     {
+//         cout << loop << " ";
+//     }
+
+//     return 0;
+// }
+
+// 4. Display student value stored in an array using range based for loop.
+
 #include <iostream>
 using namespace std;
 
-inline int maximum(int a, int b)
-{
-    return (a > b) ? a : b;
-}
-
 int main()
 {
-    int x, y;
+    string s [] = {"Aman", "Amey", "Aswani", "Shivam", "Anirudh"};
 
-    cout << "Enter two numbers: ";
-    cin >> x >> y;
+    cout << "Student names:" << endl;
 
-    cout << "Maximum = " << maximum(x, y) << endl;
+    for (string loop : s)
+    {
+        cout << loop << endl;
+    }
 
     return 0;
 }
-
-// Create a vector of integers and use auto keywords to iterate through it.
-
-
-
-// Display student value stored in an array using range based for loop.
