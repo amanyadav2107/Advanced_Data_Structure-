@@ -80,3 +80,109 @@ int main()
 
     return 0;
 }
+
+//Student Record
+
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+class Student
+{
+private:
+    int rollNo;
+    string name;
+    float marks;
+
+public:
+    // Accept student details
+    void acceptDetails()
+    {
+        cout << "Enter Roll No: ";
+        cin >> rollNo;
+        cout << "Enter Name: ";
+        cin >> name;
+        cout << "Enter Marks: ";
+        cin >> marks;
+    }
+
+    // Display student details
+    void displayDetails() const
+    {
+        cout << "Roll No: " << rollNo
+             << ", Name: " << name
+             << ", Marks: " << marks << endl;
+    }
+
+    // Increase marks by 5%
+    void increaseMarks()
+    {
+        marks += marks * 0.05;
+        cout << "Marks increased by 5% successfully.\n";
+    }
+
+    float getMarks() const { return marks; }
+    int getRollNo() const { return rollNo; }
+    string getName() const { return name; }
+};
+
+// Student Record System class to manage multiple students
+class StudentRecordSystem
+{
+private:
+    vector<Student> students;
+
+public:
+    void addStudent()
+    {
+        Student s;
+        s.acceptDetails();
+        students.push_back(s);
+    }
+
+    void showAll() const
+    {
+        cout << "\n--- Student Records ---\n";
+        for (const auto &s : students)
+        {
+            s.displayDetails();
+        }
+    }
+
+    void showTopper() const
+    {
+        if (students.empty())
+        {
+            cout << "No students available.\n";
+            return;
+        }
+        const Student *topper = &students[0];
+        for (const auto &s : students)
+        {
+            if (s.getMarks() > topper->getMarks())
+            {
+                topper = &s;
+            }
+        }
+        cout << "\nTopper:\n";
+        topper->displayDetails();
+    }
+};
+
+int main()
+{
+    StudentRecordSystem system;
+
+    // Add students
+    system.addStudent();
+    system.addStudent();
+
+    // Show all records
+    system.showAll();
+
+    // Show topper
+    system.showTopper();
+
+    return 0;
+}
