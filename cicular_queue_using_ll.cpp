@@ -1,10 +1,13 @@
 #include <iostream>
-using namespace std;
+    using namespace std;
+
 class Node
 {
+public:
     int data;
     Node *next;
 };
+
 class Queue
 {
     Node *front;
@@ -15,14 +18,17 @@ public:
     {
         front = rear = NULL;
     }
+
     bool isEmpty()
     {
         return front == NULL;
     }
+
     void enqueue(int info)
     {
         Node *newNode = new Node;
         newNode->data = info;
+
         if (front == NULL)
         {
             front = rear = newNode;
@@ -35,6 +41,7 @@ public:
             rear = newNode;
         }
     }
+
     int dequeue()
     {
         if (isEmpty())
@@ -42,7 +49,9 @@ public:
             cout << "Queue is Empty" << endl;
             return -1;
         }
+
         int item = front->data;
+
         if (front == rear)
         {
             delete front;
@@ -55,16 +64,18 @@ public:
             rear->next = front;
             delete temp;
         }
+
         return item;
     }
+
     void traverse()
     {
-
         if (isEmpty())
         {
             cout << "Queue is Empty" << endl;
             return;
         }
+
         Node *temp = front;
 
         do
@@ -72,21 +83,26 @@ public:
             cout << temp->data << " ";
             temp = temp->next;
         } while (temp != front);
+
         cout << endl;
     }
 };
 
 int main()
 {
-
     Queue Q;
+
     Q.enqueue(10);
     Q.enqueue(20);
     Q.enqueue(30);
-    cout << "Queue:";
+
+    cout << "Queue: ";
     Q.traverse();
+
     cout << "Deleted: " << Q.dequeue() << endl;
-    cout << "Queue after deletion:";
+
+    cout << "Queue after deletion: ";
     Q.traverse();
+
     return 0;
 }
